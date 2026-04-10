@@ -1,0 +1,6 @@
+{
+  "appId": "com.agribot.app",
+  "appName": "AgriBot",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
