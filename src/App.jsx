@@ -232,8 +232,8 @@ function App() {
       currentCount = 0;
     }
 
-    if (!isPro && currentCount >= 3) {
-      const limitText = "🔒 You have reached the free limit of 3 photos today! Please upgrade to Pro to analyze unlimited leaves.";
+    if (!isPro && currentCount >= 10) {
+      const limitText = "🔒 You have reached the free limit of 10 photos today! Please upgrade to Pro to analyze unlimited leaves.";
       setMessages(prev => [...prev, { id: Date.now(), sender: 'bot', text: limitText }]);
       speakText(limitText);
       setShowPayment(true);
@@ -255,8 +255,9 @@ function App() {
       formData.append('file', file);
       formData.append('language', selectedLanguage);
       
-      const response = await fetch('http://localhost:8000/predict', {
+      const response = await fetch('https://witty-days-burn.loca.lt/predict', {
         method: 'POST',
+        headers: { 'Bypass-Tunnel-Reminder': 'true' },
         body: formData,
       });
       
@@ -364,9 +365,12 @@ function App() {
     setInputText('');
     setIsTyping(true);
 
-    fetch('http://localhost:8000/chat', {
+    fetch('https://witty-days-burn.loca.lt/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'Bypass-Tunnel-Reminder': 'true'
+        },
         body: JSON.stringify({ message: userMessage, language: selectedLanguage })
     })
     .then(res => res.json())
